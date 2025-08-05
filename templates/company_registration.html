@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Company Registration | Internship Portal{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto p-8 bg-white rounded-xl shadow-lg">
+    <h2 class="text-3xl font-bold text-center text-gray-900 mb-6">Company Registration</h2>
+    <form method="post" class="space-y-6">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 gap-4">
+            <div>
+                <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-700">Company Name</label>
+                {{ form.name }}
+            </div>
+            <div>
+                <label for="{{ form.website.id_for_label }}" class="block text-sm font-medium text-gray-700">Website URL</label>
+                {{ form.website }}
+            </div>
+            <div>
+                <label for="{{ form.contact_email.id_for_label }}" class="block text-sm font-medium text-gray-700">Contact Email</label>
+                {{ form.contact_email }}
+            </div>
+            <div>
+                <label for="{{ form.description.id_for_label }}" class="block text-sm font-medium text-gray-700">Company Description</label>
+                {{ form.description }}
+            </div>
+        </div>
+        <button type="submit" class="w-full py-3 px-4 bg-blue-600 text-white font-bold rounded-md shadow-md hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+            Register Company
+        </button>
+    </form>
+</div>
+{% endblock %}

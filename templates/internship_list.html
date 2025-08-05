@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Internships | Internship Portal{% endblock %}
+
+{% block content %}
+<h2 class="text-4xl font-bold text-gray-900 mb-8 text-center">All Internship Opportunities</h2>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% for internship in internships %}
+    <div class="bg-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition duration-300 ease-in-out">
+        <div class="flex items-center mb-4">
+            <div class="bg-gray-200 rounded-full w-14 h-14 flex items-center justify-center text-2xl text-blue-600">
+                <i class="fas fa-building"></i>
+            </div>
+            <div class="ml-4">
+                <h3 class="text-2xl font-bold text-gray-900">{{ internship.title }}</h3>
+                <p class="text-blue-600 font-medium">{{ internship.company.name }}</p>
+            </div>
+        </div>
+        <p class="text-gray-600 mb-4">{{ internship.description|truncatechars:150 }}</p>
+        <div class="flex items-center text-md text-gray-500 space-x-6 mb-6">
+            <span><i class="fas fa-map-marker-alt"></i> {{ internship.location }}</span>
+            <span><i class="fas fa-dollar-sign"></i> {{ internship.salary_range|default:"N/A" }}</span>
+        </div>
+        <a href="{% url 'apply' internship.id %}" class="block w-full text-center py-3 px-6 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 transition duration-300">
+            Apply Now
+        </a>
+    </div>
+    {% empty %}
+    <div class="col-span-3 text-center text-gray-500 p-8">No internships are currently available.</div>
+    {% endfor %}
+</div>
+{% endblock %}

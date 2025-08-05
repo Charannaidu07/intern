@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Post Internship | Internship Portal{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto p-8 bg-white rounded-xl shadow-lg">
+    <h2 class="text-3xl font-bold text-center text-gray-900 mb-6">Post a New Internship</h2>
+    <form method="post" class="space-y-6">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 gap-4">
+            <div>
+                <label for="{{ form.company.id_for_label }}" class="block text-sm font-medium text-gray-700">Company</label>
+                {{ form.company }}
+            </div>
+            <div>
+                <label for="{{ form.title.id_for_label }}" class="block text-sm font-medium text-gray-700">Internship Title</label>
+                {{ form.title }}
+            </div>
+            <div>
+                <label for="{{ form.description.id_for_label }}" class="block text-sm font-medium text-gray-700">Description</label>
+                {{ form.description }}
+            </div>
+            <div>
+                <label for="{{ form.location.id_for_label }}" class="block text-sm font-medium text-gray-700">Location</label>
+                {{ form.location }}
+            </div>
+            <div>
+                <label for="{{ form.salary_range.id_for_label }}" class="block text-sm font-medium text-gray-700">Salary Range (e.g., $15/hr or $500/month)</label>
+                {{ form.salary_range }}
+            </div>
+        </div>
+        <button type="submit" class="w-full py-3 px-4 bg-blue-600 text-white font-bold rounded-md shadow-md hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+            Post Internship
+        </button>
+    </form>
+</div>
+{% endblock %}
